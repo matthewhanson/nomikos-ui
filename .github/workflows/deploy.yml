@@ -65,3 +65,20 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+
+  # andraax.vroomfogle.com is the same app built as Andraax, published from its own repository
+  # (GitHub Pages serves one domain per repository). Rebuild it from the commit just deployed.
+  andraax:
+    runs-on: ubuntu-latest
+    needs: deploy
+    steps:
+      - name: Rebuild andraax.vroomfogle.com
+        env:
+          # Fine-grained token with Actions: read and write on matthewhanson/andraax.vroomfogle.com
+          GH_TOKEN: ${{ secrets.ANDRAAX_DEPLOY_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::warning::ANDRAAX_DEPLOY_TOKEN is not set, so andraax.vroomfogle.com was not rebuilt"
+            exit 0
+          fi
+          gh workflow run deploy.yml -R matthewhanson/andraax.vroomfogle.com -f ref=${{ github.sha }}
