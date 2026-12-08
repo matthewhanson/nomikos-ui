@@ -74,11 +74,11 @@ jobs:
     steps:
       - name: Rebuild andraax.vroomfogle.com
         env:
-          # Fine-grained token with Actions: read and write on matthewhanson/andraax.vroomfogle.com
+          # Fine-grained token with Actions: read and write on matthewhanson/ask-andraax
           GH_TOKEN: ${{ secrets.ANDRAAX_DEPLOY_TOKEN }}
         run: |
           if [ -z "$GH_TOKEN" ]; then
             echo "::warning::ANDRAAX_DEPLOY_TOKEN is not set, so andraax.vroomfogle.com was not rebuilt"
             exit 0
           fi
-          gh workflow run deploy.yml -R matthewhanson/andraax.vroomfogle.com -f ref=${{ github.sha }}
+          gh workflow run deploy.yml -R matthewhanson/ask-andraax -f ref=${{ github.sha }}

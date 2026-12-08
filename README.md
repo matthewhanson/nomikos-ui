@@ -49,4 +49,4 @@ example questions (`src/site.js`, page title and description in `vite.config.js`
 
 ## Deploy
 
-Pushing to `main` runs `.github/workflows/deploy.yml`, which builds with Node 24 and publishes `dist/` to GitHub Pages at `nomikos.vroomfogle.com` (`public/CNAME`). andraax.vroomfogle.com is built from this code by the `andraax.vroomfogle.com` repository's workflow (`VITE_SITE=andraax`). The build reads the API URL from the `NOMIKOS_URL` repository secret into `VITE_NOMIKOS_URL`.
+Pushing to `main` runs `.github/workflows/deploy.yml`, which builds with Node 24 and publishes `dist/` to GitHub Pages at `nomikos.vroomfogle.com` (`public/CNAME`). andraax.vroomfogle.com is built from this code by the `ask-andraax` repository's workflow (`VITE_SITE=andraax`). The build reads the API URL from the `NOMIKOS_URL` repository secret into `VITE_NOMIKOS_URL`.
